@@ -1,2 +1,2 @@
-# Fu-ball-APP
+# Fuball APP
 App
