@@ -1,0 +1,115 @@
+# CLAUDE.md
+
+Diese Datei wird von Claude Code bei jedem Start automatisch gelesen. Sie ist die
+Kurzfassung des Projekts. Details stehen in `docs/`. Quelle der Wahrheit für Konzept-Diskussionen
+bleibt vorerst die Notion-Seite "⚽ Fußball App" — diese Datei ist der gespiegelte Snapshot davon.
+
+---
+
+## Was wir bauen
+
+**Arbeitstitel:** Football IQ (Platzhalter — Name noch offen, vor Launch auf Marken prüfen)
+
+Eine **kompetitive Fußball-Wissens-Plattform**. Kein klassisches Quiz mit einer Liste
+vorformulierter Fragen, sondern eine Engine, die aus einer normalisierten Fußball-Datenbank
+**automatisch Fragen generiert** — in sehr vielen unterschiedlichen Spielmodi (Higher/Lower,
+Spieler erraten, Transfer-Puzzles, Aufstellungen, Connections, Sortieren, …).
+
+Spieler bauen über alle Modi hinweg ein **Football Knowledge Rating** auf, steigen durch
+Divisionen auf und messen sich in 1v1-Duellen, Turnieren und Daily Challenges.
+
+**Vollständiges Konzept:** `docs/01-konzept.md`
+
+## Aktuelle Projektphase — WICHTIG
+
+**Stand 07.08.2026: rein private Nutzung, kein öffentlicher Launch.** Es wird aktiv am
+Grundgerüst und UI-Prototyp gebaut, obwohl die rechtlichen Fragen aus `docs/05-datenquellen-recht.md`
+noch nicht final für einen kommerziellen Launch geklärt sind (Lizenzanfrage bei Transfermarkt läuft
+parallel). Solange nichts veröffentlicht wird, ist das unkritisch — **vor jedem öffentlichen Launch
+muss `docs/05-datenquellen-recht.md` erneut geprüft werden.**
+
+**Entschieden:** Marktwert-Frage → Weg 2, **Ablösesummen** statt Transfermarkt-Marktwerten
+(`hl.market-value` → `hl.transfer-fee`). Details: `docs/05-datenquellen-recht.md`, Abschnitt 3.
+
+## Die zwei Kernthesen, an denen alles hängt
+
+1. **Der USP ist die Vielfalt der Spielmodi.** → Ein neuer Spielmodus muss ein neues
+Modul sein, das man in wenigen Stunden schreibt. Nicht ein Eingriff in die Engine.
+Wenn ein Feature-Request "das geht nur, wenn wir X umbauen" auslöst, ist das ein
+Architekturfehler, kein Feature-Problem.
+2. **Fragen entstehen aus Daten, nicht aus Handarbeit.** → Fast jeder Modus im Konzept
+ist ein *Template über strukturierte Daten*. "Wer hat mehr CL-Tore?" ist eine
+Funktion über zwei Zeilen einer Statistiktabelle. Deshalb ist die Datenpipeline das
+Fundament, nicht ein Nebenprojekt.
+
+## Tech-Stack
+
+Aktueller Stand: **Prototyp-Phase**, bewusst pragmatisch, um schnell etwas Spielbares zu sehen.
+
+| Ebene | Wahl | Warum |
+|---|---|---|
+| App | React Native + Expo, TypeScript | iOS + Android + Web aus einer Codebase, schnelle Iteration, Expo Web erlaubt sofortige Vorschau im Browser ohne Gerät/Simulator |
+| Backend | (noch nicht gebaut) Node.js + Fastify, TypeScript | geplant für Phase 4/5 (Accounts, Multiplayer) — der Prototyp läuft rein clientseitig mit Mock-Daten |
+| DB | (noch nicht gebaut) PostgreSQL | geplant für Phase 1 Datenfundament |
+| Daten im Prototyp | statische, handkuratierte Mock-Datensätze in `packages/game-modes` | echte Fußballdaten kommen erst nach der Datenquellen-Entscheidung (`docs/05`) |
+
+Zielstruktur laut Konzept ist ein pnpm-Monorepo mit `apps/mobile`, `packages/shared`,
+`packages/game-modes`, `packages/core`, `packages/db`, `etl/`. **Im aktuellen Prototyp ist das
+bewusst konsolidiert:** ein einzelnes Expo-Projekt unter `apps/mobile`, mit derselben Trennung
+als interne Ordner (`src/shared`, `src/game-modes`, `src/core`), um Metro/pnpm-Workspace-Stolperfallen
+zu vermeiden, solange es noch keinen Server gibt, der eigene Typen bräuchte. Aufsplitten in echte
+Packages folgt, sobald Phase 4/5 (Backend/API) startet.
+
+```
+apps/mobile/src/shared       GameMode-Interface, gemeinsame Typen
+apps/mobile/src/game-modes   ein Ordner pro Spielmodus-Familie
+apps/mobile/src/core         Registry, Scoring
+apps/mobile/src/theme        Pixel-Art-Designsystem (Farben, Font, Bausteine, Sprites)
+apps/mobile/src/screens      Home, Mode-Select, Play, Profil
+etl/                         Import- und Normalisierungs-Jobs (noch leer, Phase 1)
+```
+
+## Domänenbegriffe (bitte konsistent verwenden)
+
+- **Mode** — ein Spielmodus, z. B. `higher-lower.market-value`
+- **Generator** — Code, der aus Daten eine konkrete Frage baut
+- **QuestionInstance** — eine konkrete, ausgespielte Frage inkl. Antwortoptionen
+- **Round** — eine Frage innerhalb eines Matches
+- **Match** — eine Session aus n Runden (Solo, Duell, Daily)
+- **Category** — Oberkategorie mit eigenem Rating: `transfers`, `players`, `clubs`,
+`history`, `tactics`, `nations`
+- **Rating** — Glicko-2-Wert des Spielers (gesamt + pro Kategorie)
+- **Division** — sichtbarer Rang, abgeleitet vom Rating (Academy … GOAT)
+
+## Regeln für die Arbeit an diesem Projekt
+
+**Architektur**
+- Ein Spielmodus implementiert das `GameMode`-Interface (`docs/02-architektur.md`) und
+registriert sich selbst. Kein `switch (modeId)` irgendwo in der Engine.
+- Fragen werden serverseitig generiert und ohne die Lösung ausgeliefert — **sobald es einen
+Server gibt.** Im aktuellen Client-only-Prototyp ist das noch nicht anwendbar, muss aber
+beim Übergang zu Accounts/Multiplayer (Phase 4/5) nachgezogen werden.
+
+**Design/UI**
+- Pixel-Art-/Retro-Gaming-Ästhetik (Pokémon-artig): Pixelfont, Game-Boy-artige Panels mit
+dicken Pixel-Rändern, HP-Bar-artige Rating-Anzeige, handgezeichnete Pixel-Sprites statt
+Fotos/Logos (deckt sich mit `docs/05`, Abschnitt 5: v1 ohne echte Fotos/Logos).
+- Alle Pixel-Icons sind selbst als Matrix-Sprites definiert (`packages/shared/src/pixel-art`),
+keine externen Bilddateien — vermeidet Bildrechte-Fragen von Anfang an.
+
+**Vorgehen**
+- Kleine, in sich abgeschlossene Schritte. Erst drei Modi vollständig (Daten → Generator
+→ UI → Scoring), dann in die Breite.
+
+## Aktueller Stand
+
+Prototyp-Phase — UI-Grundgerüst mit Mock-Daten für private Nutzung. Nächste Schritte laut
+`docs/06-roadmap.md`: echtes Datenfundament (Phase 1), danach echte Engine + Persistenz.
+
+## Häufige Befehle
+
+```bash
+pnpm install
+pnpm --filter mobile web    # Expo-Web-Preview im Browser
+pnpm --filter mobile start  # Expo Dev Server (QR-Code für Expo Go auf dem Handy)
+```

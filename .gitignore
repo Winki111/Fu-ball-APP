@@ -1,0 +1,16 @@
+# Node / Expo (siehe auch apps/mobile/.gitignore)
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Logs
+*.log
+
+# Claude Code lokale/Session-Dateien
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# OS
+.DS_Store
+Thumbs.db
