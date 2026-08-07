@@ -7,19 +7,19 @@ export const higherLowerModes = [
   createHigherLower('hl.career-goals', 'players', {
     attribute: 'careerGoals',
     label: 'Karriere-Tore',
-    unit: 'Karriere-Toren',
+    unit: 'Karriere-Tore',
     minGap: 30,
   }),
   createHigherLower('hl.age', 'players', {
     attribute: 'age',
     label: 'Alter',
-    unit: 'Lebensjahren',
+    unit: 'Lebensjahre',
     minGap: 2,
   }),
   createHigherLower('hl.transfer-fee', 'transfers', {
     attribute: 'transferFeeEur',
     label: 'Höchste Ablöse',
-    unit: 'je gezahlter Ablöse',
+    unit: 'Ablöse',
     minGap: 15_000_000,
   }),
 ];
