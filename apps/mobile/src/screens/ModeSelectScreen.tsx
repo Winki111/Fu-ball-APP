@@ -1,10 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
-import { PixelPanel } from '../components/PixelPanel';
-import { PixelButton } from '../components/PixelButton';
-import { PixelSprite } from '../components/PixelSprite';
-import { starSprite, spritePalette } from '../components/sprites';
+import { font } from '../theme/typography';
+import { Card } from '../components/Card';
 import { GameMode } from '../shared/gameMode';
 
 interface ModeSelectScreenProps {
@@ -22,28 +21,56 @@ const CATEGORY_LABEL: Record<string, string> = {
   tactics: 'Taktik',
 };
 
+const CATEGORY_ICON: Record<string, keyof typeof MaterialCommunityIcons.glyphMap> = {
+  players: 'run-fast',
+  transfers: 'swap-horizontal-bold',
+  clubs: 'shield-outline',
+  nations: 'earth',
+  history: 'book-open-page-variant-outline',
+  tactics: 'chess-knight',
+};
+
+const CATEGORY_COLOR: Record<string, string> = {
+  players: colors.primary,
+  transfers: colors.secondary,
+  clubs: colors.gold,
+  nations: colors.secondary,
+  history: colors.gold,
+  tactics: colors.primary,
+};
+
 export function ModeSelectScreen({ modes, onSelect, onBack }: ModeSelectScreenProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>MODUS WÄHLEN</Text>
+      <View style={styles.header}>
+        <Pressable onPress={onBack} hitSlop={12} style={styles.backButton}>
+          <Ionicons name="arrow-back" size={22} color={colors.text} />
+        </Pressable>
+        <Text style={styles.heading}>Modus wählen</Text>
+        <View style={{ width: 22 }} />
+      </View>
+
       <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
-        {modes.map((mode) => (
-          <Pressable key={mode.id} onPress={() => onSelect(mode)}>
-            <PixelPanel style={styles.card} padding={12}>
+        {modes.map((mode) => {
+          const accent = CATEGORY_COLOR[mode.category] ?? colors.secondary;
+          return (
+            <Card key={mode.id} style={styles.card} padding={16} onPress={() => onSelect(mode)}>
               <View style={styles.cardRow}>
-                <PixelSprite matrix={starSprite} palette={spritePalette} pixelSize={3} />
+                <View style={[styles.iconChip, { backgroundColor: accent + '22', borderColor: accent }]}>
+                  <MaterialCommunityIcons name={CATEGORY_ICON[mode.category] ?? 'star-outline'} size={22} color={accent} />
+                </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.cardTitle}>{mode.label.toUpperCase()}</Text>
+                  <Text style={styles.cardTitle}>{mode.label}</Text>
                   <Text style={styles.cardMeta}>
                     {CATEGORY_LABEL[mode.category] ?? mode.category} · Higher/Lower
                   </Text>
                 </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.textDim} />
               </View>
-            </PixelPanel>
-          </Pressable>
-        ))}
+            </Card>
+          );
+        })}
       </ScrollView>
-      <PixelButton label="ZURÜCK" onPress={onBack} variant="secondary" style={styles.back} />
     </View>
   );
 }
@@ -54,19 +81,29 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
     paddingTop: 56,
     paddingHorizontal: 20,
-    alignItems: 'center',
   },
-  heading: {
-    fontFamily: 'PixelFont',
-    fontSize: 14,
-    color: colors.text,
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 20,
   },
+  backButton: {
+    padding: 4,
+  },
+  heading: {
+    fontFamily: font.headlineBold,
+    fontSize: 22,
+    color: colors.text,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
   list: {
-    gap: 14,
+    gap: 12,
+    paddingBottom: 32,
+    alignSelf: 'center',
     width: '100%',
-    maxWidth: 420,
-    paddingBottom: 20,
+    maxWidth: 460,
   },
   card: {
     width: '100%',
@@ -76,20 +113,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 14,
   },
+  iconChip: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   cardTitle: {
-    fontFamily: 'PixelFont',
-    fontSize: 11,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 18,
     color: colors.text,
-    marginBottom: 6,
+    marginBottom: 2,
   },
   cardMeta: {
-    fontFamily: 'PixelFont',
-    fontSize: 8,
+    fontFamily: font.body,
+    fontSize: 12,
     color: colors.textDim,
-  },
-  back: {
-    marginVertical: 20,
-    width: '100%',
-    maxWidth: 260,
   },
 });

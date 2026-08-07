@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     borderRadius: 0,
   },
   segmentOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   segmentDivider: {
     position: 'absolute',

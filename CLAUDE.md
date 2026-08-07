@@ -64,7 +64,7 @@ Packages folgt, sobald Phase 4/5 (Backend/API) startet.
 apps/mobile/src/shared       GameMode-Interface, gemeinsame Typen
 apps/mobile/src/game-modes   ein Ordner pro Spielmodus-Familie
 apps/mobile/src/core         Registry, Scoring
-apps/mobile/src/theme        Pixel-Art-Designsystem (Farben, Font, Bausteine, Sprites)
+apps/mobile/src/theme        Sport-App-Designsystem (Farben/Gradients, Typografie)
 apps/mobile/src/screens      Home, Mode-Select, Play, Profil
 etl/                         Import- und Normalisierungs-Jobs (noch leer, Phase 1)
 ```
@@ -91,11 +91,14 @@ Server gibt.** Im aktuellen Client-only-Prototyp ist das noch nicht anwendbar, m
 beim Übergang zu Accounts/Multiplayer (Phase 4/5) nachgezogen werden.
 
 **Design/UI**
-- Pixel-Art-/Retro-Gaming-Ästhetik (Pokémon-artig): Pixelfont, Game-Boy-artige Panels mit
-dicken Pixel-Rändern, HP-Bar-artige Rating-Anzeige, handgezeichnete Pixel-Sprites statt
-Fotos/Logos (deckt sich mit `docs/05`, Abschnitt 5: v1 ohne echte Fotos/Logos).
-- Alle Pixel-Icons sind selbst als Matrix-Sprites definiert (`packages/shared/src/pixel-art`),
-keine externen Bilddateien — vermeidet Bildrechte-Fragen von Anfang an.
+- **Entschieden (07.08.2026):** Pixel-Art-/Pokémon-Ästhetik → modernes Sport-App-Design
+(FIFA/EA-FC-Menü-Optik): dunkles Stadion-Dashboard, Karten mit feinem Rand statt Pixel-Bevel,
+Verlaufs-Buttons (`expo-linear-gradient`), Barlow-Condensed/Barlow als Schrift statt Pixelfont.
+Die alten Pixel-Komponenten (`src/components/Pixel*.tsx`, `sprites.ts`) liegen unbenutzt noch
+im Repo (bewusst nicht gelöscht), werden aber von keinem Screen mehr importiert.
+- Icons kommen aus `@expo/vector-icons` (Ionicons/MaterialCommunityIcons) — weiterhin **keine
+echten Vereinslogos/Spielerfotos** (deckt sich mit `docs/05`, Abschnitt 5: v1 ohne echte
+Fotos/Logos), nur Icon-Bibliothek statt handgezeichneter Pixel-Sprites.
 
 **Vorgehen**
 - Kleine, in sich abgeschlossene Schritte. Erst drei Modi vollständig (Daten → Generator

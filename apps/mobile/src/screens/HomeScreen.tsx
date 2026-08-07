@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
-import { colors } from '../theme/colors';
-import { PixelButton } from '../components/PixelButton';
-import { PixelSprite } from '../components/PixelSprite';
-import { ballSprite, spritePalette } from '../components/sprites';
+import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { colors, gradients } from '../theme/colors';
+import { font } from '../theme/typography';
+import { Button } from '../components/Button';
 
 interface HomeScreenProps {
   onStart: () => void;
@@ -11,93 +12,112 @@ interface HomeScreenProps {
 }
 
 export function HomeScreen({ onStart, onProfile }: HomeScreenProps) {
-  const bounce = useRef(new Animated.Value(0)).current;
-  const shadowScale = useRef(new Animated.Value(1)).current;
+  const spin = useRef(new Animated.Value(0)).current;
+  const glow = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     Animated.loop(
+      Animated.timing(spin, { toValue: 1, duration: 6000, easing: Easing.linear, useNativeDriver: true })
+    ).start();
+    Animated.loop(
       Animated.sequence([
-        Animated.parallel([
-          Animated.timing(bounce, { toValue: -34, duration: 480, easing: Easing.out(Easing.quad), useNativeDriver: true }),
-          Animated.timing(shadowScale, { toValue: 0.6, duration: 480, useNativeDriver: true }),
-        ]),
-        Animated.parallel([
-          Animated.timing(bounce, { toValue: 0, duration: 420, easing: Easing.bounce, useNativeDriver: true }),
-          Animated.timing(shadowScale, { toValue: 1, duration: 420, useNativeDriver: true }),
-        ]),
+        Animated.timing(glow, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+        Animated.timing(glow, { toValue: 0, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
       ])
     ).start();
   }, []);
 
+  const rotate = spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
+  const glowOpacity = glow.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.55] });
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>FOOTBALL{'\n'}IQ</Text>
-      <Text style={styles.subtitle}>— Arbeitstitel —</Text>
+    <LinearGradient colors={gradients.hero} style={styles.container}>
+      <View style={styles.badgeRow}>
+        <View style={styles.betaChip}>
+          <MaterialCommunityIcons name="flask-outline" size={12} color={colors.textDim} />
+          <Text style={styles.betaText}>PRIVATER PROTOTYP</Text>
+        </View>
+      </View>
 
       <View style={styles.ballArea}>
-        <Animated.View style={{ transform: [{ translateY: bounce }] }}>
-          <PixelSprite matrix={ballSprite} palette={spritePalette} pixelSize={6} />
+        <Animated.View style={[styles.ballGlow, { opacity: glowOpacity }]} />
+        <Animated.View style={{ transform: [{ rotate }] }}>
+          <MaterialCommunityIcons name="soccer" size={92} color={colors.text} />
         </Animated.View>
-        <Animated.View style={[styles.shadow, { transform: [{ scaleX: shadowScale }] }]} />
       </View>
+
+      <Text style={styles.title}>FOOTBALL IQ</Text>
+      <Text style={styles.subtitle}>Wer kennt den Fußball wirklich?</Text>
 
       <View style={styles.actions}>
-        <PixelButton label="SPIELEN" onPress={onStart} variant="primary" style={styles.button} />
-        <PixelButton label="PROFIL" onPress={onProfile} variant="secondary" style={styles.button} />
+        <Button label="Spielen" onPress={onStart} variant="primary" icon="play" style={styles.button} />
+        <Button label="Profil" onPress={onProfile} variant="outline" icon="person" style={styles.button} />
       </View>
-
-      <Text style={styles.footnote}>privater Prototyp — nicht veröffentlicht</Text>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
-    gap: 28,
+    gap: 24,
   },
-  title: {
-    fontFamily: 'PixelFont',
-    fontSize: 28,
-    color: colors.primary,
-    textAlign: 'center',
-    lineHeight: 36,
+  badgeRow: {
+    position: 'absolute',
+    top: 56,
   },
-  subtitle: {
-    fontFamily: 'PixelFont',
-    fontSize: 9,
+  betaChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingHorizontal: 14,
+  },
+  betaText: {
+    fontFamily: font.bodySemiBold,
+    fontSize: 11,
+    letterSpacing: 1,
     color: colors.textDim,
-    marginTop: -16,
   },
   ballArea: {
-    height: 90,
+    height: 110,
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
   },
-  shadow: {
-    width: 44,
-    height: 10,
-    borderRadius: 100,
-    backgroundColor: '#00000060',
-    marginTop: 6,
+  ballGlow: {
+    position: 'absolute',
+    width: 150,
+    height: 150,
+    borderRadius: 999,
+    backgroundColor: colors.primary,
+  },
+  title: {
+    fontFamily: font.headlineExtraBold,
+    fontSize: 52,
+    letterSpacing: 2,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontFamily: font.body,
+    fontSize: 15,
+    color: colors.textDim,
+    marginTop: -18,
+    textAlign: 'center',
   },
   actions: {
     gap: 14,
     width: '100%',
-    maxWidth: 260,
+    maxWidth: 280,
+    marginTop: 12,
   },
   button: {
     width: '100%',
-  },
-  footnote: {
-    fontFamily: 'PixelFont',
-    fontSize: 7,
-    color: colors.textDim,
-    position: 'absolute',
-    bottom: 18,
   },
 });
