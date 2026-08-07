@@ -1,42 +1,42 @@
-// Retro-Gaming-Palette, angelehnt an Game-Boy-Color / 16-Bit-Sportspiele.
-// Bewusst satte, klar unterscheidbare Farben statt Fotorealismus.
+// Retro-Arcade-Stadion-Palette: Flutlicht-Nacht statt Handheld-Grau.
+// Kräftig, gesättigt, kontrastreich statt gedeckt/trist.
 
 export const colors = {
-  // Hintergründe
-  bg: '#0f1b2d',
-  bgAlt: '#16243b',
+  // Hintergründe — tiefes Flutlicht-Indigo statt Navy-Grau
+  bg: '#160f30',
+  bgAlt: '#1f1543',
 
-  // Panels / Dialogboxen im Game-Boy-Stil
-  panel: '#1e3358',
-  panelBorderLight: '#4d6fa8',
-  panelBorderDark: '#08101d',
+  // Panels / Dialogboxen — deutlich abgesetzter Violett-Ton, kein dunkles Blau-Grau mehr
+  panel: '#2b1f5e',
+  panelBorderLight: '#7c5cff',
+  panelBorderDark: '#0a0620',
 
   // Gras/Feld-Akzent (Fußball-Bezug)
-  pitch: '#2e7d4f',
-  pitchLight: '#3f9c66',
+  pitch: '#16a34a',
+  pitchLight: '#22c55e',
 
-  // Primärfarbe (Buttons, Highlights) — kräftiges Gold/Orange, wie Trophäen
-  primary: '#f4b41a',
-  primaryDark: '#b8790a',
-  primaryLight: '#ffd866',
+  // Primärfarbe — heißes Flutlicht-Orange statt mattes Gold
+  primary: '#ff5a36',
+  primaryDark: '#c23a1c',
+  primaryLight: '#ff8a65',
 
-  // Sekundär (Aktionen, Links) — Pixel-Blau
-  secondary: '#3ea6ff',
-  secondaryDark: '#1c6fb8',
+  // Sekundär — elektrisches Cyan statt blasses Pixel-Blau
+  secondary: '#00c2ff',
+  secondaryDark: '#0086b3',
 
-  // Erfolg / Fehler
-  success: '#4dd68a',
-  successDark: '#1f8a55',
-  danger: '#ff5d5d',
-  dangerDark: '#b02e2e',
+  // Erfolg / Fehler — kräftiger
+  success: '#22e07a',
+  successDark: '#0f9c53',
+  danger: '#ff3b5c',
+  dangerDark: '#b8102c',
 
   // Text
-  text: '#f4f1e8',
-  textDim: '#9fb0c9',
-  textInverse: '#0f1b2d',
+  text: '#f5f3ff',
+  textDim: '#a99fd6',
+  textInverse: '#160f30',
 
   // Divisions-/Rating-Akzente
-  gold: '#ffd866',
+  gold: '#ffd23f',
   silver: '#cbd5e1',
   bronze: '#d08a4b',
 
