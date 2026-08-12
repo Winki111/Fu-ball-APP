@@ -64,8 +64,9 @@ Packages folgt, sobald Phase 4/5 (Backend/API) startet.
 apps/mobile/src/shared       GameMode-Interface, gemeinsame Typen
 apps/mobile/src/game-modes   ein Ordner pro Spielmodus-Familie
 apps/mobile/src/core         Registry, Scoring
-apps/mobile/src/theme        Sport-App-Designsystem (Farben/Gradients, Typografie)
-apps/mobile/src/screens      Home, Mode-Select, Play, Profil
+apps/mobile/src/theme        Designsystem (Farben/Gradients, Typografie, Breakpoints)
+apps/mobile/src/content      Landing-Page-Inhalte als Daten (Modus-Kacheln, Features, FAQ)
+apps/mobile/src/screens      Home (= Landing-Page), Mode-Select, Play, Profil
 etl/                         Import- und Normalisierungs-Jobs (noch leer, Phase 1)
 ```
 
@@ -99,6 +100,16 @@ im Repo (bewusst nicht gelöscht), werden aber von keinem Screen mehr importiert
 - Icons kommen aus `@expo/vector-icons` (Ionicons/MaterialCommunityIcons) — weiterhin **keine
 echten Vereinslogos/Spielerfotos** (deckt sich mit `docs/05`, Abschnitt 5: v1 ohne echte
 Fotos/Logos), nur Icon-Bibliothek statt handgezeichneter Pixel-Sprites.
+- **Entschieden (12.08.2026): Startseite = vollständige Produktseite, Vorbild geoguessr.com.**
+Aufbau: Navbar → Hero mit großer Headline + CTA + Kennzahlen → Modus-Grid → alternierende
+Feature-Sektionen → Abschluss-CTA → FAQ-Akkordeon → Footer. Farbschema entsprechend auf tiefes
+Indigo umgestellt (Neon-Grün bleibt CTA-Akzent).
+- **Noch nicht gebaute Modi/Features werden auf der Startseite gezeigt, nicht versteckt** —
+gedimmte Kachel mit Phasen-Hinweis (`status: 'soon'` in `src/content/landing.ts`). Die Startseite
+soll das Zielprodukt abbilden, nicht nur den Prototyp-Stand. Wird ein Modus gebaut, wechselt in
+der Kachel nur `status` auf `'live'`.
+- Landing-Inhalte liegen als Daten in `src/content/landing.ts`, nicht als JSX — neuer Modus =
+eine Zeile, analog zur Mode-Registry.
 
 **Vorgehen**
 - Kleine, in sich abgeschlossene Schritte. Erst drei Modi vollständig (Daten → Generator

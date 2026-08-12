@@ -3,15 +3,16 @@
 // Sans-Serif-Hierarchie) — bewusst ohne echte Vereinslogos/Fotos, siehe docs/05.
 
 export const colors = {
-  // Hintergründe — Stadion bei Nacht: fast schwarzes Anthrazit statt Retro-Indigo
-  bg: '#0b0f14',
-  bgAlt: '#121820',
+  // Hintergründe — tiefes Indigo wie eine moderne Gaming-Plattform-Startseite
+  // (GeoGuessr-artig), statt neutralem Anthrazit. Der Grünton bleibt der CTA-Akzent.
+  bg: '#161130',
+  bgAlt: '#1d1740',
 
   // Karten/Panels — dezent abgesetzte Fläche mit feinem Rand statt dickem Pixel-Bevel
-  surface: '#171f28',
-  surfaceAlt: '#1e2833',
-  border: '#2a3644',
-  borderLight: '#3a4a5a',
+  surface: '#241d4e',
+  surfaceAlt: '#2d2560',
+  border: '#3a3170',
+  borderLight: '#544a94',
 
   // Rasen-Akzent (Fußball-Bezug), für Verläufe/Glow
   pitch: '#0d3d24',
@@ -48,9 +49,9 @@ export const colors = {
 
   // Legacy-Aliase für die noch vorhandenen (unbenutzten) Pixel-Art-Komponenten aus dem
   // ersten Prototyp-Anlauf — nur damit `tsc` projektweit sauber bleibt, kein aktiver Einsatz.
-  panel: '#171f28',
-  panelBorderLight: '#3a4a5a',
-  panelBorderDark: '#0a0e12',
+  panel: '#241d4e',
+  panelBorderLight: '#544a94',
+  panelBorderDark: '#100c24',
 } as const;
 
 export type ColorName = keyof typeof colors;
@@ -63,5 +64,9 @@ export const gradients = {
   danger: [colors.danger, colors.dangerDark] as const,
   surface: [colors.surfaceAlt, colors.surface] as const,
   pitch: [colors.pitchLight, colors.pitch] as const,
-  hero: ['#152018', colors.bg] as const,
+  // Hero-Verlauf der Landing-Page: heller Indigo-Schimmer oben, abfallend in den BG —
+  // ersetzt das große Key-Visual, das GeoGuessr dort als Foto einsetzt.
+  hero: ['#3a2d7a', '#221a52', colors.bg] as const,
+  // Dezenter Verlauf für große Feature-Panels.
+  panel: ['#2a2258', '#1c1642'] as const,
 } as const;
