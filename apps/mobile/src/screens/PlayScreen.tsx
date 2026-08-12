@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Animated } from 'react-native';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
-import { PixelPanel } from '../components/PixelPanel';
-import { PixelButton } from '../components/PixelButton';
-import { PixelProgressBar } from '../components/PixelProgressBar';
+import { font } from '../theme/typography';
+import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+import { ProgressBar } from '../components/ProgressBar';
 import { MatchState } from '../core/useMatchSession';
 
 interface PlayScreenProps {
@@ -30,7 +32,7 @@ export function PlayScreen({ match, roundsPerMatch, onAnswer, onNext, onPlayAgai
     if (match.lastEvaluation.correct) {
       Animated.sequence([
         Animated.timing(flash, { toValue: 1, duration: 120, useNativeDriver: false }),
-        Animated.timing(flash, { toValue: 0, duration: 300, useNativeDriver: false }),
+        Animated.timing(flash, { toValue: 0, duration: 400, useNativeDriver: false }),
       ]).start();
     } else {
       shake.setValue(0);
@@ -50,66 +52,93 @@ export function PlayScreen({ match, roundsPerMatch, onAnswer, onNext, onPlayAgai
   };
 
   if (match.finished) {
+    const pct = Math.round((match.correctCount / roundsPerMatch) * 100);
     return (
       <View style={styles.container}>
-        <PixelPanel style={styles.resultPanel}>
-          <Text style={styles.resultTitle}>MATCH BEENDET</Text>
+        <Card style={styles.resultPanel} padding={28}>
+          <MaterialCommunityIcons name="trophy" size={56} color={colors.gold} style={{ marginBottom: 12 }} />
+          <Text style={styles.resultTitle}>Match beendet</Text>
           <Text style={styles.resultScore}>
             {match.correctCount} / {roundsPerMatch} richtig
           </Text>
-          <View style={{ height: 16 }} />
-          <PixelProgressBar progress={match.correctCount / roundsPerMatch} color={colors.success} />
+          <Text style={styles.resultPct}>{pct}%</Text>
+          <View style={{ height: 16, width: '100%' }} />
+          <ProgressBar progress={match.correctCount / roundsPerMatch} color={colors.primary} colorDark={colors.primaryDark} />
           <View style={{ height: 24 }} />
-          <PixelButton label="NOCHMAL" onPress={onPlayAgain} variant="primary" style={styles.fullWidth} />
+          <Button label="Nochmal" onPress={onPlayAgain} variant="primary" icon="refresh" style={styles.fullWidth} />
           <View style={{ height: 10 }} />
-          <PixelButton label="ZUM MENÜ" onPress={onExit} variant="secondary" style={styles.fullWidth} />
-        </PixelPanel>
+          <Button label="Zum Menü" onPress={onExit} variant="outline" style={styles.fullWidth} />
+        </Card>
       </View>
     );
   }
 
   const bg = flash.interpolate({
     inputRange: [0, 1],
-    outputRange: [colors.bg, '#1f8a55'],
+    outputRange: [colors.bg, '#123322'],
   });
 
   return (
     <Animated.View style={[styles.container, { backgroundColor: bg }]}>
       <View style={styles.header}>
-        <Text style={styles.round}>
-          RUNDE {match.round}/{roundsPerMatch}
-        </Text>
-        <Text style={styles.score}>✓ {match.correctCount}</Text>
+        <View style={styles.headerChip}>
+          <Ionicons name="flag-outline" size={14} color={colors.textDim} />
+          <Text style={styles.round}>
+            RUNDE {match.round}/{roundsPerMatch}
+          </Text>
+        </View>
+        <View style={styles.headerChip}>
+          <Ionicons name="checkmark-circle" size={14} color={colors.primary} />
+          <Text style={styles.score}>{match.correctCount}</Text>
+        </View>
       </View>
 
-      <Text style={styles.prompt}>{match.question.prompt.toUpperCase()}</Text>
+      <Text style={styles.prompt}>{match.question.prompt}</Text>
       <Text style={styles.subPrompt}>{match.question.subPrompt}</Text>
 
       <Animated.View
         style={{
           transform: [{ translateX: shake.interpolate({ inputRange: [-1, 1], outputRange: [-10, 10] }) }],
           width: '100%',
+          maxWidth: 420,
           gap: 14,
         }}
       >
-        {match.question.options.map((opt) => {
+        {match.question.options.map((opt, i) => {
           const isCorrect = match.lastEvaluation && opt.id === match.lastEvaluation.solutionOptionId;
           const isWrongPick = match.lastEvaluation && selected === opt.id && !match.lastEvaluation.correct;
-          const variant = isCorrect ? 'primary' : isWrongPick ? 'danger' : 'secondary';
+          const glow = isCorrect ? colors.primary : isWrongPick ? colors.danger : undefined;
+
           return (
-            <Pressable key={opt.id} onPress={() => handlePress(opt.id)}>
-              <PixelPanel padding={16} style={styles.optionPanel}>
-                <Text
-                  style={[
-                    styles.optionText,
-                    isCorrect && { color: colors.primary },
-                    isWrongPick && { color: colors.danger },
-                  ]}
-                >
-                  {opt.label}
-                </Text>
-              </PixelPanel>
-            </Pressable>
+            <View key={opt.id}>
+              {i === 1 && (
+                <View style={styles.vsRow}>
+                  <View style={styles.vsLine} />
+                  <Text style={styles.vsText}>VS</Text>
+                  <View style={styles.vsLine} />
+                </View>
+              )}
+              <Pressable onPress={() => handlePress(opt.id)}>
+                <Card padding={18} style={styles.optionCard} glowColor={glow}>
+                  <View style={styles.optionRow}>
+                    <View style={[styles.jerseyChip, glow ? { borderColor: glow, backgroundColor: glow + '22' } : null]}>
+                      <MaterialCommunityIcons name="tshirt-crew" size={20} color={glow ?? colors.textDim} />
+                    </View>
+                    <Text
+                      style={[
+                        styles.optionText,
+                        isCorrect && { color: colors.primary },
+                        isWrongPick && { color: colors.danger },
+                      ]}
+                    >
+                      {opt.label}
+                    </Text>
+                    {isCorrect && <MaterialCommunityIcons name="check-circle" size={22} color={colors.primary} />}
+                    {isWrongPick && <MaterialCommunityIcons name="close-circle" size={22} color={colors.danger} />}
+                  </View>
+                </Card>
+              </Pressable>
+            </View>
           );
         })}
       </Animated.View>
@@ -117,7 +146,7 @@ export function PlayScreen({ match, roundsPerMatch, onAnswer, onNext, onPlayAgai
       <Text style={styles.asOf}>{match.question.asOfNote}</Text>
 
       {match.lastEvaluation && (
-        <PixelButton label="WEITER" onPress={onNext} variant="primary" style={styles.nextButton} />
+        <Button label="Weiter" onPress={onNext} variant="primary" icon="arrow-forward" style={styles.nextButton} />
       )}
     </Animated.View>
   );
@@ -137,54 +166,104 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
   },
-  round: { fontFamily: 'PixelFont', fontSize: 10, color: colors.textDim },
-  score: { fontFamily: 'PixelFont', fontSize: 10, color: colors.success },
+  headerChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  round: { fontFamily: font.bodySemiBold, fontSize: 12, color: colors.textDim, letterSpacing: 0.5 },
+  score: { fontFamily: font.headlineBold, fontSize: 14, color: colors.primary },
   prompt: {
-    fontFamily: 'PixelFont',
-    fontSize: 15,
-    color: colors.primary,
-    textAlign: 'center',
-  },
-  subPrompt: {
-    fontFamily: 'PixelFont',
-    fontSize: 9,
-    color: colors.textDim,
-    marginTop: -8,
-    textAlign: 'center',
-  },
-  optionPanel: {
-    width: '100%',
-  },
-  optionText: {
-    fontFamily: 'PixelFont',
-    fontSize: 12,
+    fontFamily: font.headlineBold,
+    fontSize: 26,
     color: colors.text,
     textAlign: 'center',
+    textTransform: 'uppercase',
+  },
+  subPrompt: {
+    fontFamily: font.body,
+    fontSize: 14,
+    color: colors.textDim,
+    marginTop: -12,
+    textAlign: 'center',
+  },
+  vsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginVertical: -2,
+  },
+  vsLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: colors.border,
+  },
+  vsText: {
+    fontFamily: font.headlineBold,
+    fontSize: 12,
+    color: colors.textDim,
+    letterSpacing: 1,
+  },
+  optionCard: {
+    width: '100%',
+  },
+  optionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  jerseyChip: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceAlt,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  optionText: {
+    flex: 1,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 18,
+    color: colors.text,
   },
   asOf: {
-    fontFamily: 'PixelFont',
-    fontSize: 6,
+    fontFamily: font.body,
+    fontSize: 10,
     color: colors.textDim,
   },
   nextButton: {
     width: '100%',
-    maxWidth: 260,
+    maxWidth: 280,
   },
   resultPanel: {
     width: '100%',
-    maxWidth: 340,
+    maxWidth: 360,
     alignItems: 'center',
   },
   resultTitle: {
-    fontFamily: 'PixelFont',
-    fontSize: 13,
-    color: colors.primary,
-    marginBottom: 12,
+    fontFamily: font.headlineBold,
+    fontSize: 22,
+    color: colors.text,
+    textTransform: 'uppercase',
+    marginBottom: 6,
   },
   resultScore: {
-    fontFamily: 'PixelFont',
-    fontSize: 16,
+    fontFamily: font.headlineExtraBold,
+    fontSize: 30,
     color: colors.text,
+  },
+  resultPct: {
+    fontFamily: font.bodySemiBold,
+    fontSize: 14,
+    color: colors.textDim,
   },
   fullWidth: {
     width: '100%',

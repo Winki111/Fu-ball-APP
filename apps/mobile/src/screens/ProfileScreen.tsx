@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { colors } from '../theme/colors';
-import { PixelPanel } from '../components/PixelPanel';
-import { PixelButton } from '../components/PixelButton';
-import { PixelProgressBar } from '../components/PixelProgressBar';
-import { PixelBadge } from '../components/PixelBadge';
-import { PixelSprite } from '../components/PixelSprite';
-import { trophySprite, spritePalette } from '../components/sprites';
+import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, gradients } from '../theme/colors';
+import { font } from '../theme/typography';
+import { Card } from '../components/Card';
+import { ProgressBar } from '../components/ProgressBar';
+import { Badge } from '../components/Badge';
 import { divisionForRating } from '../core/division';
 
 interface ProfileScreenProps {
@@ -21,12 +21,12 @@ const MOCK_PROFILE = {
   played: 27,
   streak: 4,
   categories: [
-    { name: 'Transfers', rating: 1420 },
-    { name: 'Players', rating: 1310 },
-    { name: 'Clubs', rating: 1180 },
-    { name: 'History', rating: 1050 },
-    { name: 'Tactics', rating: 980 },
-    { name: 'Nations', rating: 1205 },
+    { name: 'Transfers', rating: 1420, icon: 'swap-horizontal-bold' as const },
+    { name: 'Players', rating: 1310, icon: 'run-fast' as const },
+    { name: 'Clubs', rating: 1180, icon: 'shield-outline' as const },
+    { name: 'History', rating: 1050, icon: 'book-open-page-variant-outline' as const },
+    { name: 'Tactics', rating: 980, icon: 'chess-knight' as const },
+    { name: 'Nations', rating: 1205, icon: 'earth' as const },
   ],
 };
 
@@ -41,53 +41,63 @@ export function ProfileScreen({ onBack }: ProfileScreenProps) {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.header}>
+        <Pressable onPress={onBack} hitSlop={12} style={styles.backButton}>
+          <Ionicons name="arrow-back" size={22} color={colors.text} />
+        </Pressable>
+        <Text style={styles.heading}>Profil</Text>
+        <View style={{ width: 22 }} />
+      </View>
+
       <View style={styles.headerRow}>
-        <PixelSprite matrix={trophySprite} palette={spritePalette} pixelSize={4} />
+        <LinearGradient colors={gradients.primary} style={styles.avatar}>
+          <MaterialCommunityIcons name="account" size={30} color={colors.textInverse} />
+        </LinearGradient>
         <View style={{ marginLeft: 14 }}>
           <Text style={styles.handle}>{MOCK_PROFILE.handle}</Text>
-          <PixelBadge label={division.name.toUpperCase()} color={division.color} />
+          <Badge label={division.name} color={division.color} icon="shield-star" />
         </View>
       </View>
 
-      <PixelPanel style={styles.panel}>
+      <Card style={styles.panel}>
         <Text style={styles.label}>RATING {MOCK_PROFILE.overallRating}</Text>
-        <PixelProgressBar progress={progress} color={division.color} />
+        <ProgressBar progress={progress} color={division.color} colorDark={division.color} />
         <Text style={styles.hint}>
           {division.max === Infinity ? 'Top 100 weltweit' : `bis ${division.max}: ${division.max - MOCK_PROFILE.overallRating} Punkte`}
         </Text>
-      </PixelPanel>
+      </Card>
 
       <View style={styles.statRow}>
-        <StatBox label="SIEGE" value={`${MOCK_PROFILE.wins}`} />
-        <StatBox label="WIN RATE" value={`${winRate}%`} />
-        <StatBox label="STREAK" value={`${MOCK_PROFILE.streak}`} />
+        <StatBox icon="trophy-outline" label="SIEGE" value={`${MOCK_PROFILE.wins}`} />
+        <StatBox icon="percent-outline" label="WIN RATE" value={`${winRate}%`} />
+        <StatBox icon="fire" label="STREAK" value={`${MOCK_PROFILE.streak}`} />
       </View>
 
-      <PixelPanel style={styles.panel}>
+      <Card style={styles.panel}>
         <Text style={styles.label}>KATEGORIEN</Text>
         {MOCK_PROFILE.categories.map((c) => (
           <View key={c.name} style={styles.categoryRow}>
-            <Text style={styles.categoryName}>
-              {c.name}
-              {c.name === best.name ? ' ★' : ''}
-              {c.name === worst.name ? ' ▾' : ''}
-            </Text>
-            <PixelProgressBar progress={Math.min(1, c.rating / 2100)} height={10} segments={12} />
+            <View style={styles.categoryHeader}>
+              <MaterialCommunityIcons name={c.icon} size={16} color={colors.textDim} />
+              <Text style={styles.categoryName}>{c.name}</Text>
+              {c.name === best.name && <MaterialCommunityIcons name="star" size={14} color={colors.gold} />}
+              {c.name === worst.name && <MaterialCommunityIcons name="trending-down" size={14} color={colors.danger} />}
+            </View>
+            <ProgressBar progress={Math.min(1, c.rating / 2100)} height={10} />
           </View>
         ))}
-      </PixelPanel>
-
-      <PixelButton label="ZURÜCK" onPress={onBack} variant="secondary" style={styles.back} />
+      </Card>
     </ScrollView>
   );
 }
 
-function StatBox({ label, value }: { label: string; value: string }) {
+function StatBox({ icon, label, value }: { icon: keyof typeof MaterialCommunityIcons.glyphMap; label: string; value: string }) {
   return (
-    <PixelPanel style={styles.statBox} padding={10}>
+    <Card style={styles.statBox} padding={14}>
+      <MaterialCommunityIcons name={icon} size={20} color={colors.primary} style={{ marginBottom: 6 }} />
       <Text style={styles.statValue}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
-    </PixelPanel>
+    </Card>
   );
 }
 
@@ -103,15 +113,42 @@ const styles = StyleSheet.create({
     gap: 16,
     alignItems: 'center',
   },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    maxWidth: 420,
+    marginBottom: 4,
+  },
+  backButton: {
+    padding: 4,
+  },
+  heading: {
+    fontFamily: font.headlineBold,
+    fontSize: 22,
+    color: colors.text,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
     marginBottom: 4,
+    width: '100%',
+    maxWidth: 420,
+  },
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   handle: {
-    fontFamily: 'PixelFont',
-    fontSize: 16,
+    fontFamily: font.headlineBold,
+    fontSize: 22,
     color: colors.text,
     marginBottom: 6,
   },
@@ -120,14 +157,15 @@ const styles = StyleSheet.create({
     maxWidth: 420,
   },
   label: {
-    fontFamily: 'PixelFont',
-    fontSize: 10,
+    fontFamily: font.bodySemiBold,
+    fontSize: 12,
+    letterSpacing: 1,
     color: colors.textDim,
     marginBottom: 10,
   },
   hint: {
-    fontFamily: 'PixelFont',
-    fontSize: 7,
+    fontFamily: font.body,
+    fontSize: 11,
     color: colors.textDim,
     marginTop: 8,
   },
@@ -142,28 +180,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statValue: {
-    fontFamily: 'PixelFont',
-    fontSize: 14,
-    color: colors.primary,
-    marginBottom: 4,
+    fontFamily: font.headlineBold,
+    fontSize: 20,
+    color: colors.text,
+    marginBottom: 2,
   },
   statLabel: {
-    fontFamily: 'PixelFont',
-    fontSize: 7,
+    fontFamily: font.bodySemiBold,
+    fontSize: 10,
     color: colors.textDim,
+    letterSpacing: 0.5,
   },
   categoryRow: {
-    marginBottom: 12,
+    marginBottom: 14,
+    gap: 6,
+  },
+  categoryHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 6,
   },
   categoryName: {
-    fontFamily: 'PixelFont',
-    fontSize: 8,
+    flex: 1,
+    fontFamily: font.bodySemiBold,
+    fontSize: 13,
     color: colors.text,
-  },
-  back: {
-    width: '100%',
-    maxWidth: 260,
-    marginTop: 10,
   },
 });

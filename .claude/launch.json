@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "mobile-web",
-      "runtimeExecutable": "C:\\Users\\simon_n\\Desktop\\Fußball APP\\apps\\mobile\\start-web.cmd",
-      "runtimeArgs": [],
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+      "runtimeArgs": ["run", "web", "--prefix", "apps/mobile"],
       "port": 8081
     }
   ]
