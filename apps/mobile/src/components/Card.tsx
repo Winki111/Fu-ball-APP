@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Pressable, View, StyleSheet, ViewStyle, StyleProp, Animated } from 'react-native';
-import { colors } from '../theme/colors';
+import { colors, radius, shadow } from '../theme/colors';
 
 interface CardProps {
   children: React.ReactNode;
@@ -11,10 +11,10 @@ interface CardProps {
 }
 
 /**
- * Dunkle Karte mit feinem Rand statt dickem Pixel-Bevel. Bei onPress leicht
- * "hebbar" (Scale + Border-Glow) statt Sink-Effekt — modernere Touch-Feedback-Sprache.
+ * Karte, die sich über Helligkeit vom Hintergrund abhebt statt über einen Kontrastrand,
+ * mit großem Radius und weichem Schatten. Bei onPress leicht "hebbar" (Scale).
  */
-export function Card({ children, style, padding = 16, onPress, glowColor }: CardProps) {
+export function Card({ children, style, padding = 20, onPress, glowColor }: CardProps) {
   const scale = useRef(new Animated.Value(1)).current;
 
   const content = (
@@ -46,13 +46,9 @@ export function Card({ children, style, padding = 16, onPress, glowColor }: Card
 const styles = StyleSheet.create({
   base: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    elevation: 4,
+    ...shadow.soft,
   },
 });

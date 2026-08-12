@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors, gradients } from '../theme/colors';
+import { colors, gradients, radius, shadow } from '../theme/colors';
 import { font } from '../theme/typography';
 import { useLayout, CONTENT_MAX_WIDTH } from '../theme/layout';
 import { Button } from '../components/Button';
@@ -45,7 +45,8 @@ export function HomeScreen({ onStart, onProfile }: HomeScreenProps) {
         <View style={[styles.section, styles.heroInner, isWide && styles.heroInnerWide]}>
           <Badge label="Privater Prototyp" icon="flask-outline" color={colors.secondary} />
           <Text style={[styles.heroTitle, isWide && styles.heroTitleWide]}>
-            WIE GUT KENNST DU{'\n'}WIRKLICH FUSSBALL?
+            Wie gut kennst du{'\n'}
+            <Text style={{ color: colors.primary }}>wirklich</Text> Fußball?
           </Text>
           <Text style={styles.heroSubtitle}>
             Higher/Lower, Spieler erraten, Karriere-Puzzles und mehr — die Fragen entstehen automatisch
@@ -121,7 +122,7 @@ export function HomeScreen({ onStart, onProfile }: HomeScreenProps) {
 function SectionHeading({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
   return (
     <View style={styles.sectionHeading}>
-      <Text style={styles.sectionEyebrow}>{eyebrow.toUpperCase()}</Text>
+      <Text style={styles.sectionEyebrow}>{eyebrow}</Text>
       <Text style={styles.sectionTitle}>{title}</Text>
       {subtitle && <Text style={styles.sectionSubtitle}>{subtitle}</Text>}
     </View>
@@ -141,8 +142,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: CONTENT_MAX_WIDTH,
     alignSelf: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 44,
+    paddingHorizontal: 24,
+    paddingVertical: 60,
   },
 
   // Hero
@@ -152,85 +153,89 @@ const styles = StyleSheet.create({
   },
   heroInner: {
     alignItems: 'center',
-    gap: 18,
-    paddingVertical: 56,
+    gap: 22,
+    paddingVertical: 72,
   },
   heroInnerWide: {
-    paddingVertical: 88,
+    paddingVertical: 112,
   },
+  // Negatives Tracking bei großen Graden: lässt Poppins ruhiger/weicher wirken.
   heroTitle: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 40,
-    lineHeight: 44,
+    fontSize: 38,
+    lineHeight: 48,
     color: colors.text,
     textAlign: 'center',
-    letterSpacing: 0.5,
+    letterSpacing: -1,
   },
   heroTitleWide: {
-    fontSize: 64,
-    lineHeight: 66,
+    fontSize: 60,
+    lineHeight: 72,
+    letterSpacing: -2,
   },
   heroSubtitle: {
     fontFamily: font.body,
-    fontSize: 17,
-    lineHeight: 26,
+    fontSize: 18,
+    lineHeight: 30,
     color: colors.textDim,
     textAlign: 'center',
-    maxWidth: 640,
+    maxWidth: 620,
   },
   heroActions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: 12,
-    marginTop: 6,
+    gap: 14,
+    marginTop: 10,
   },
   statsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: 28,
-    marginTop: 20,
+    gap: 32,
+    marginTop: 32,
   },
   statsRowWide: {
-    gap: 64,
+    gap: 72,
   },
   stat: {
     alignItems: 'center',
-    gap: 2,
+    gap: 4,
   },
   statValue: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 30,
+    fontSize: 32,
     color: colors.primary,
+    letterSpacing: -1,
   },
   statLabel: {
     fontFamily: font.body,
-    fontSize: 13,
+    fontSize: 14,
     color: colors.textDim,
   },
 
   // Section headings
   sectionHeading: {
-    gap: 8,
-    marginBottom: 28,
+    gap: 10,
+    marginBottom: 36,
   },
   sectionEyebrow: {
-    fontFamily: font.headlineBold,
-    fontSize: 13,
-    letterSpacing: 2,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 14,
+    letterSpacing: 0.2,
     color: colors.primary,
   },
   sectionTitle: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 36,
-    lineHeight: 40,
+    fontSize: 34,
+    lineHeight: 44,
     color: colors.text,
+    letterSpacing: -0.8,
   },
   sectionSubtitle: {
     fontFamily: font.body,
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 17,
+    lineHeight: 28,
     color: colors.textDim,
     maxWidth: 620,
   },
@@ -240,36 +245,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 20,
+    rowGap: 24,
   },
 
   featureStack: {
-    gap: 72,
+    gap: 96,
   },
 
   // Abschluss-CTA
   ctaBand: {
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingVertical: 44,
-    paddingHorizontal: 24,
+    borderRadius: radius.xl,
+    paddingVertical: 60,
+    paddingHorizontal: 28,
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
+    ...shadow.lifted,
   },
   ctaTitle: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 32,
+    fontSize: 30,
+    lineHeight: 40,
     color: colors.text,
     textAlign: 'center',
+    letterSpacing: -0.8,
   },
   ctaBody: {
     fontFamily: font.body,
-    fontSize: 16,
+    fontSize: 17,
     color: colors.textDim,
     textAlign: 'center',
   },
   ctaButton: {
-    marginTop: 12,
+    marginTop: 18,
   },
 });

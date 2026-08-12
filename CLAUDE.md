@@ -102,8 +102,22 @@ echten Vereinslogos/Spielerfotos** (deckt sich mit `docs/05`, Abschnitt 5: v1 oh
 Fotos/Logos), nur Icon-Bibliothek statt handgezeichneter Pixel-Sprites.
 - **Entschieden (12.08.2026): Startseite = vollständige Produktseite, Vorbild geoguessr.com.**
 Aufbau: Navbar → Hero mit großer Headline + CTA + Kennzahlen → Modus-Grid → alternierende
-Feature-Sektionen → Abschluss-CTA → FAQ-Akkordeon → Footer. Farbschema entsprechend auf tiefes
-Indigo umgestellt (Neon-Grün bleibt CTA-Akzent).
+Feature-Sektionen → Abschluss-CTA → FAQ-Akkordeon → Footer.
+- **Entschieden (12.08.2026): "Smooth"-Anmutung, zusätzlich orientiert an higherlowergame.com.**
+Der vorherige harte Scoreboard-Look (Barlow Condensed, Versalien, 1px-Kontrastränder, kleine
+harte Schatten) ist ersetzt durch:
+  - **Schrift:** Poppins (Headlines) + Nunito (Fließtext) statt Barlow Condensed. Große Grade
+  bekommen negatives Tracking (bis −2), das beruhigt die Headline.
+  - **Keine Versalien mehr** in Buttons, Labels, Nav-Links — gemischte Schreibweise wirkt weicher.
+  - **Flächen statt Ränder:** Karten heben sich über Helligkeit ab; Ränder sind sehr dezent
+  oder entfallen (FAQ, Progress, Navbar).
+  - **Weiche große Schatten** (`shadow.soft` / `shadow.lifted`) und farbige Glows (`glow()`)
+  statt Akzentränder — Vorbild: `0 15px 40px` auf higherlowergame.com.
+  - **Großzügige Radien** über `radius` (Karten 28, Panels 36, Buttons voll rund) und mehr
+  Weißraum (Sektionen 60px vertikal, Feature-Abstand 96px).
+  Diese Tokens (`radius`, `shadow`, `glow`) stehen in `src/theme/colors.ts` — neue Komponenten
+  sollen sie verwenden statt eigene Zahlen zu setzen.
+- Der ältere kantigere Look liegt in Commit `c17cf3c`, falls zurückgerudert werden soll.
 - **Noch nicht gebaute Modi/Features werden auf der Startseite gezeigt, nicht versteckt** —
 gedimmte Kachel mit Phasen-Hinweis (`status: 'soon'` in `src/content/landing.ts`). Die Startseite
 soll das Zielprodukt abbilden, nicht nur den Prototyp-Stand. Wird ein Modus gebaut, wechselt in

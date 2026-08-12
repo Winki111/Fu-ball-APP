@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, LayoutAnimation, Platform, UIManager } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors } from '../theme/colors';
+import { colors, radius } from '../theme/colors';
 import { font } from '../theme/typography';
 import { FaqItem } from '../content/landing';
 
@@ -47,14 +47,15 @@ export function FaqList({ items }: FaqListProps) {
 const styles = StyleSheet.create({
   list: {
     width: '100%',
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+    gap: 12,
   },
+  // Jede Frage ist eine eigene weiche Fläche statt einer Zeile zwischen Trennlinien.
   item: {
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    paddingVertical: 18,
-    gap: 10,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    paddingVertical: 20,
+    paddingHorizontal: 22,
+    gap: 12,
   },
   questionRow: {
     flexDirection: 'row',
@@ -64,14 +65,15 @@ const styles = StyleSheet.create({
   },
   question: {
     flex: 1,
-    fontFamily: font.headlineBold,
-    fontSize: 19,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 17,
     color: colors.text,
+    letterSpacing: -0.2,
   },
   answer: {
     fontFamily: font.body,
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 16,
+    lineHeight: 26,
     color: colors.textDim,
   },
 });

@@ -1,23 +1,24 @@
 import {
   useFonts,
-  BarlowCondensed_400Regular,
-  BarlowCondensed_600SemiBold,
-  BarlowCondensed_700Bold,
-  BarlowCondensed_800ExtraBold,
-} from '@expo-google-fonts/barlow-condensed';
-import { Barlow_400Regular, Barlow_600SemiBold } from '@expo-google-fonts/barlow';
+  Poppins_500Medium,
+  Poppins_600SemiBold,
+  Poppins_700Bold,
+  Poppins_800ExtraBold,
+} from '@expo-google-fonts/poppins';
+import { Nunito_400Regular, Nunito_600SemiBold } from '@expo-google-fonts/nunito';
 
 // Ein Hook, eine Quelle der Wahrheit für die App-Schriften.
-// Barlow Condensed für Headlines/Zahlen (Sportbroadcast-/Scoreboard-Optik),
-// Barlow für Fließtext/Labels — beide SIL Open Font License, lizenzfrei nutzbar.
+// Poppins (geometrisch, runde Punzen) für Headlines und Nunito (weiche Enden) für Fließtext —
+// bewusst weicher als die vorherige Barlow-Condensed-Scoreboard-Optik. Beide SIL Open Font
+// License, lizenzfrei nutzbar.
 export function useAppFonts() {
   const [fontsLoaded] = useFonts({
-    HeadlineRegular: BarlowCondensed_400Regular,
-    HeadlineSemiBold: BarlowCondensed_600SemiBold,
-    HeadlineBold: BarlowCondensed_700Bold,
-    HeadlineExtraBold: BarlowCondensed_800ExtraBold,
-    BodyRegular: Barlow_400Regular,
-    BodySemiBold: Barlow_600SemiBold,
+    HeadlineRegular: Poppins_500Medium,
+    HeadlineSemiBold: Poppins_600SemiBold,
+    HeadlineBold: Poppins_700Bold,
+    HeadlineExtraBold: Poppins_800ExtraBold,
+    BodyRegular: Nunito_400Regular,
+    BodySemiBold: Nunito_600SemiBold,
   });
   return fontsLoaded;
 }

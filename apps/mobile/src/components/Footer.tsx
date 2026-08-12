@@ -29,7 +29,7 @@ export function Footer() {
 
         {FOOTER_LINKS.map((col) => (
           <View key={col.title} style={styles.linkCol}>
-            <Text style={styles.colTitle}>{col.title.toUpperCase()}</Text>
+            <Text style={styles.colTitle}>{col.title}</Text>
             {col.items.map((item) => (
               <Text key={item} style={styles.link}>
                 {item}
@@ -82,30 +82,30 @@ const styles = StyleSheet.create({
   },
   brandText: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 20,
+    fontSize: 18,
     color: colors.text,
+    letterSpacing: -0.3,
   },
   brandNote: {
     fontFamily: font.body,
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 22,
     color: colors.textDim,
     maxWidth: 320,
   },
   linkCol: {
     flex: 1,
-    gap: 10,
+    gap: 12,
   },
   colTitle: {
-    fontFamily: font.headlineBold,
-    fontSize: 13,
-    letterSpacing: 1.5,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 14,
     color: colors.text,
     marginBottom: 2,
   },
   link: {
     fontFamily: font.body,
-    fontSize: 14,
+    fontSize: 15,
     color: colors.textDim,
   },
   legalRow: {

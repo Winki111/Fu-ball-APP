@@ -40,8 +40,6 @@ const styles = StyleSheet.create({
   track: {
     width: '100%',
     backgroundColor: colors.surfaceAlt,
-    borderWidth: 1,
-    borderColor: colors.border,
     overflow: 'hidden',
   },
 });

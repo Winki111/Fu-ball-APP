@@ -1,72 +1,109 @@
-// Modernes Sport-App-Design: dunkles Stadion-Dashboard statt Pixel-Art/Game-Boy-Look.
-// Angelehnt an FIFA/EA-FC-Menüs (dunkle Karten, Neon-Rasen-Grün als Akzent, klare
-// Sans-Serif-Hierarchie) — bewusst ohne echte Vereinslogos/Fotos, siehe docs/05.
+// "Smooth"-Designsystem: weiche, luftige Gaming-Landingpage statt harter Scoreboard-Optik.
+// Orientierung: geoguessr.com (Aufbau, große Headlines) + higherlowergame.com (runde Pills,
+// große diffuse Schatten, freundliches Grün, viel Weißraum).
+//
+// Leitregeln, die den Unterschied zur Vorgängerversion ausmachen:
+//   - Flächen werden über Helligkeit getrennt, nicht über 1px-Ränder. Ränder sind sehr dezent.
+//   - Schatten sind groß und weich (siehe `shadow`), nicht klein und hart.
+//   - Radien sind großzügig (siehe `radius`), Buttons vollständig rund.
 
 export const colors = {
-  // Hintergründe — tiefes Indigo wie eine moderne Gaming-Plattform-Startseite
-  // (GeoGuessr-artig), statt neutralem Anthrazit. Der Grünton bleibt der CTA-Akzent.
-  bg: '#161130',
-  bgAlt: '#1d1740',
+  // Hintergründe — sehr dunkles Violett-Schwarz, dadurch weicher als reines Anthrazit
+  bg: '#100e1c',
+  bgAlt: '#171528',
 
-  // Karten/Panels — dezent abgesetzte Fläche mit feinem Rand statt dickem Pixel-Bevel
-  surface: '#241d4e',
-  surfaceAlt: '#2d2560',
-  border: '#3a3170',
-  borderLight: '#544a94',
+  // Karten/Panels — durch Helligkeit abgesetzt, nicht durch Kontrastrand
+  surface: '#1d1a30',
+  surfaceAlt: '#252140',
+  border: '#2b2745',
+  borderLight: '#3b3560',
 
   // Rasen-Akzent (Fußball-Bezug), für Verläufe/Glow
-  pitch: '#0d3d24',
-  pitchLight: '#1a7a44',
+  pitch: '#12402c',
+  pitchLight: '#1f7d55',
 
-  // Primärfarbe — Neon-Rasen-Grün als CTA-/Erfolgsfarbe
-  primary: '#2bd97c',
-  primaryDark: '#159a56',
-  primaryLight: '#6bf5ab',
+  // Primärfarbe — weiches Mint-Grün, freundlicher als Neon
+  primary: '#45dd97',
+  primaryDark: '#25a870',
+  primaryLight: '#8bf0c2',
 
-  // Sekundär — Elektrisch-Blau für zweite Aktionen/Highlights
-  secondary: '#3bb6ff',
-  secondaryDark: '#1c86cc',
-  secondaryLight: '#8ad6ff',
+  // Sekundär — sanftes Periwinkle statt hartem Elektroblau
+  secondary: '#8b95ff',
+  secondaryDark: '#5b64d6',
+  secondaryLight: '#b9bfff',
 
   // Erfolg / Fehler
-  success: '#2bd97c',
-  successDark: '#159a56',
-  danger: '#ff4d5e',
-  dangerDark: '#c4212f',
+  success: '#45dd97',
+  successDark: '#25a870',
+  danger: '#ff6b7d',
+  dangerDark: '#d13a4e',
 
   // Text
-  text: '#f2f5f8',
-  textDim: '#8b98a5',
-  textInverse: '#0b0f14',
+  text: '#f4f2fb',
+  textDim: '#9791b5',
+  textInverse: '#100e1c',
 
   // Divisions-/Rating-Akzente
-  gold: '#f5b83d',
-  silver: '#cbd5e1',
-  bronze: '#c9884b',
+  gold: '#ffc978',
+  silver: '#d5d2e4',
+  bronze: '#d09a6b',
 
   white: '#ffffff',
   black: '#000000',
 
   // Legacy-Aliase für die noch vorhandenen (unbenutzten) Pixel-Art-Komponenten aus dem
   // ersten Prototyp-Anlauf — nur damit `tsc` projektweit sauber bleibt, kein aktiver Einsatz.
-  panel: '#241d4e',
-  panelBorderLight: '#544a94',
-  panelBorderDark: '#100c24',
+  panel: '#1d1a30',
+  panelBorderLight: '#3b3560',
+  panelBorderDark: '#0b0a14',
 } as const;
 
 export type ColorName = keyof typeof colors;
 
-// Verlaufspaare für LinearGradient — Karten/Buttons bekommen dadurch den
-// leichten "Sheen", der Pixel-Bevel-Rahmen ersetzt.
+/** Ecken-Radien zentral — großzügiger als zuvor, das ist der halbe "smooth"-Effekt. */
+export const radius = {
+  sm: 14,
+  md: 20,
+  lg: 28,
+  xl: 36,
+  pill: 999,
+} as const;
+
+/**
+ * Große, weiche Schatten (higherlowergame.com nutzt z. B. `0 15px 40px rgba(0,0,0,.1)`).
+ * Auf Web rendert React Native das als box-shadow, auf Android greift `elevation`.
+ */
+export const shadow = {
+  soft: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.28,
+    shadowRadius: 28,
+    elevation: 6,
+  },
+  lifted: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 18 },
+    shadowOpacity: 0.38,
+    shadowRadius: 44,
+    elevation: 12,
+  },
+} as const;
+
+/** Farbiger Glow unter Akzent-Elementen — ersetzt harte Akzentränder. */
+export function glow(color: string, strength: 'soft' | 'lifted' = 'soft') {
+  return { ...shadow[strength], shadowColor: color, shadowOpacity: strength === 'soft' ? 0.35 : 0.5 };
+}
+
+// Verlaufspaare für LinearGradient — flach und weich, kein harter "Sheen".
 export const gradients = {
   primary: [colors.primaryLight, colors.primary, colors.primaryDark] as const,
   secondary: [colors.secondaryLight, colors.secondary, colors.secondaryDark] as const,
   danger: [colors.danger, colors.dangerDark] as const,
   surface: [colors.surfaceAlt, colors.surface] as const,
   pitch: [colors.pitchLight, colors.pitch] as const,
-  // Hero-Verlauf der Landing-Page: heller Indigo-Schimmer oben, abfallend in den BG —
-  // ersetzt das große Key-Visual, das GeoGuessr dort als Foto einsetzt.
-  hero: ['#3a2d7a', '#221a52', colors.bg] as const,
+  // Hero-Verlauf: weicher Violett-Schimmer, der in den Hintergrund ausläuft.
+  hero: ['#2b2450', '#1a1730', colors.bg] as const,
   // Dezenter Verlauf für große Feature-Panels.
-  panel: ['#2a2258', '#1c1642'] as const,
+  panel: ['#252140', '#1a1730'] as const,
 } as const;

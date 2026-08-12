@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors } from '../theme/colors';
+import { colors, radius, glow } from '../theme/colors';
 import { font } from '../theme/typography';
 import { useLayout, CONTENT_MAX_WIDTH } from '../theme/layout';
 
@@ -27,7 +27,7 @@ export function NavBar({ onLogoPress, onProfile, rating, division }: NavBarProps
     <View style={styles.bar}>
       <View style={[styles.inner, { maxWidth: CONTENT_MAX_WIDTH }]}>
         <Pressable onPress={onLogoPress} style={styles.brand}>
-          <View style={styles.logoDot}>
+          <View style={[styles.logoDot, glow(colors.primary)]}>
             <MaterialCommunityIcons name="soccer" size={18} color={colors.textInverse} />
           </View>
           <Text style={styles.brandText}>
@@ -39,7 +39,7 @@ export function NavBar({ onLogoPress, onProfile, rating, division }: NavBarProps
           <View style={styles.navLinks}>
             {NAV_ITEMS.map((item) => (
               <Pressable key={item} onPress={onLogoPress}>
-                <Text style={styles.navLink}>{item.toUpperCase()}</Text>
+                <Text style={styles.navLink}>{item}</Text>
               </Pressable>
             ))}
           </View>
@@ -50,7 +50,7 @@ export function NavBar({ onLogoPress, onProfile, rating, division }: NavBarProps
             <MaterialCommunityIcons name="shield-star" size={14} color={colors.gold} />
             <Text style={styles.ratingText}>{rating}</Text>
           </View>
-          {isWide && <Text style={styles.divisionText}>{division.toUpperCase()}</Text>}
+          {isWide && <Text style={styles.divisionText}>{division}</Text>}
           <View style={styles.avatar}>
             <MaterialCommunityIcons name="account" size={18} color={colors.text} />
           </View>
@@ -64,8 +64,6 @@ const styles = StyleSheet.create({
   bar: {
     width: '100%',
     backgroundColor: colors.bg,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
     alignItems: 'center',
   },
   inner: {
@@ -73,38 +71,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 14,
+    paddingHorizontal: 24,
+    paddingVertical: 20,
     gap: 16,
   },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 11,
   },
   logoDot: {
-    width: 32,
-    height: 32,
-    borderRadius: 999,
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandText: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 22,
+    fontSize: 19,
     color: colors.text,
-    letterSpacing: 0.5,
+    letterSpacing: -0.3,
   },
   navLinks: {
     flexDirection: 'row',
-    gap: 28,
+    gap: 32,
   },
   navLink: {
     fontFamily: font.headlineSemiBold,
     fontSize: 14,
     color: colors.textDim,
-    letterSpacing: 1,
+    letterSpacing: 0.1,
   },
   account: {
     flexDirection: 'row',
@@ -114,32 +112,27 @@ const styles = StyleSheet.create({
   ratingChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    gap: 6,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.pill,
+    paddingHorizontal: 13,
+    paddingVertical: 8,
   },
   ratingText: {
-    fontFamily: font.headlineBold,
+    fontFamily: font.headlineSemiBold,
     fontSize: 14,
     color: colors.text,
   },
   divisionText: {
-    fontFamily: font.headlineSemiBold,
-    fontSize: 12,
+    fontFamily: font.body,
+    fontSize: 13,
     color: colors.textDim,
-    letterSpacing: 1,
   },
   avatar: {
-    width: 32,
-    height: 32,
-    borderRadius: 999,
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
     backgroundColor: colors.surfaceAlt,
-    borderWidth: 1,
-    borderColor: colors.borderLight,
     alignItems: 'center',
     justifyContent: 'center',
   },

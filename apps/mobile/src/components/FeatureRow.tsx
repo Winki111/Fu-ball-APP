@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors, gradients } from '../theme/colors';
+import { colors, gradients, radius, shadow } from '../theme/colors';
 import { font } from '../theme/typography';
 import { useLayout } from '../theme/layout';
 import { Button } from './Button';
@@ -25,7 +25,7 @@ export function FeatureRow({ content, flipped, onPress }: FeatureRowProps) {
 
   const text = (
     <View style={styles.textCol}>
-      <Text style={[styles.eyebrow, { color: content.accent }]}>{content.eyebrow.toUpperCase()}</Text>
+      <Text style={[styles.eyebrow, { color: content.accent }]}>{content.eyebrow}</Text>
       <Text style={styles.title}>{content.title}</Text>
       <Text style={styles.body}>{content.body}</Text>
       <Button label={content.cta} onPress={onPress} variant="outline" style={styles.cta} />
@@ -37,9 +37,10 @@ export function FeatureRow({ content, flipped, onPress }: FeatureRowProps) {
       colors={gradients.panel}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={[styles.visual, { borderColor: content.accent + '44' }]}
+      style={styles.visual}
     >
-      <View style={[styles.visualGlow, { backgroundColor: content.accent + '18' }]} />
+      <View style={[styles.visualGlow, { backgroundColor: content.accent + '1a' }]} />
+      <View style={[styles.visualGlowInner, { backgroundColor: content.accent + '14' }]} />
       <MaterialCommunityIcons name={content.icon} size={isWide ? 96 : 72} color={content.accent} />
     </LinearGradient>
   );
@@ -70,39 +71,47 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   eyebrow: {
-    fontFamily: font.headlineBold,
-    fontSize: 13,
-    letterSpacing: 2,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 14,
+    letterSpacing: 0.2,
   },
   title: {
     fontFamily: font.headlineExtraBold,
-    fontSize: 36,
-    lineHeight: 40,
+    fontSize: 34,
+    lineHeight: 42,
     color: colors.text,
+    letterSpacing: -0.8,
   },
   body: {
     fontFamily: font.body,
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 17,
+    lineHeight: 28,
     color: colors.textDim,
   },
   cta: {
     alignSelf: 'flex-start',
-    marginTop: 6,
+    marginTop: 10,
   },
   visual: {
     flex: 1,
-    minHeight: 220,
-    borderRadius: 24,
-    borderWidth: 1,
+    minHeight: 260,
+    borderRadius: radius.xl,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+    ...shadow.lifted,
   },
+  // Zwei ineinanderliegende Kreise ergeben einen weichen Lichtkegel statt einer harten Kante.
   visualGlow: {
     position: 'absolute',
-    width: 260,
-    height: 260,
-    borderRadius: 999,
+    width: 300,
+    height: 300,
+    borderRadius: radius.pill,
+  },
+  visualGlowInner: {
+    position: 'absolute',
+    width: 180,
+    height: 180,
+    borderRadius: radius.pill,
   },
 });

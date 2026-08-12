@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors } from '../theme/colors';
+import { colors, radius, glow } from '../theme/colors';
 import { font } from '../theme/typography';
 import { Card } from './Card';
 import { ModeTileContent } from '../content/landing';
@@ -25,7 +25,13 @@ export function ModeTile({ content, onPress, width }: ModeTileProps) {
       style={[styles.card, { width: width as any }, isSoon && styles.cardSoon]}
       padding={20}
     >
-      <View style={[styles.iconWrap, { backgroundColor: content.accent + '22', borderColor: content.accent + '55' }]}>
+      <View
+        style={[
+          styles.iconWrap,
+          { backgroundColor: content.accent + '1f' },
+          isSoon ? null : glow(content.accent),
+        ]}
+      >
         <MaterialCommunityIcons name={content.icon} size={26} color={content.accent} />
       </View>
 
@@ -33,7 +39,7 @@ export function ModeTile({ content, onPress, width }: ModeTileProps) {
         <Text style={styles.title}>{content.title}</Text>
         {isSoon && (
           <View style={styles.soonPill}>
-            <Text style={styles.soonText}>{content.phase ?? 'BALD'}</Text>
+            <Text style={styles.soonText}>{content.phase ?? 'Bald'}</Text>
           </View>
         )}
       </View>
@@ -42,7 +48,7 @@ export function ModeTile({ content, onPress, width }: ModeTileProps) {
 
       <View style={styles.footerRow}>
         <Text style={[styles.action, { color: isSoon ? colors.textDim : content.accent }]}>
-          {isSoon ? 'IN ARBEIT' : 'JETZT SPIELEN'}
+          {isSoon ? 'In Arbeit' : 'Jetzt spielen'}
         </Text>
         <MaterialCommunityIcons
           name={isSoon ? 'lock-outline' : 'arrow-right'}
@@ -56,59 +62,56 @@ export function ModeTile({ content, onPress, width }: ModeTileProps) {
 
 const styles = StyleSheet.create({
   card: {
-    gap: 12,
+    gap: 14,
   },
   cardSoon: {
-    opacity: 0.55,
+    opacity: 0.5,
   },
   iconWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    borderWidth: 1,
+    width: 56,
+    height: 56,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 9,
     flexWrap: 'wrap',
   },
   title: {
     fontFamily: font.headlineBold,
-    fontSize: 22,
+    fontSize: 19,
     color: colors.text,
-    letterSpacing: 0.3,
+    letterSpacing: -0.2,
   },
   soonPill: {
-    borderWidth: 1,
-    borderColor: colors.borderLight,
-    borderRadius: 999,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
   soonText: {
-    fontFamily: font.headlineSemiBold,
-    fontSize: 10,
+    fontFamily: font.body,
+    fontSize: 11,
     color: colors.textDim,
-    letterSpacing: 1,
   },
   description: {
     fontFamily: font.body,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 23,
     color: colors.textDim,
   },
   footerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginTop: 2,
+    gap: 7,
+    marginTop: 4,
   },
   action: {
-    fontFamily: font.headlineBold,
-    fontSize: 13,
-    letterSpacing: 1,
+    fontFamily: font.headlineSemiBold,
+    fontSize: 14,
+    letterSpacing: 0.1,
   },
 });
